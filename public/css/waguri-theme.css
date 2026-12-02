@@ -1,13 +1,5 @@
-/* ═══════════════════════════════════════════════════════════════════════
-   Waguri sakura theme
-   One shared skin for the SPA panel (/waguri) and the Eta dashboard pages.
-   Loaded after each page's own styles. Colours, surfaces and type only:
-   no text, navigation or markup is changed by this file.
 
-   Palette (core): plum ink #140d18 · sakura #f4b6cb · sky #8fbfe8
-   Accent: rose #b23a63 for buttons, #e0678f for text on dark
-   ═══════════════════════════════════════════════════════════════════════ */
-
+   
 :root {
   /* palette */
   --wg-navy: #1f3552;
