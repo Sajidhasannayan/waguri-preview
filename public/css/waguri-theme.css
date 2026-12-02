@@ -1,0 +1,498 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   Waguri sakura theme
+   One shared skin for the SPA panel (/waguri) and the Eta dashboard pages.
+   Loaded after each page's own styles. Colours, surfaces and type only:
+   no text, navigation or markup is changed by this file.
+
+   Palette (core): plum ink #140d18 · sakura #f4b6cb · sky #8fbfe8
+   Accent: rose #b23a63 for buttons, #e0678f for text on dark
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* palette */
+  --wg-navy: #1f3552;
+  --wg-sky: #8fbfe8;
+  --wg-obsidian: #140d18;
+  --wg-cream: #f4b6cb;
+  --wg-crimson: #b23a63;
+  --wg-crimson-hi: #c9477a;
+  --wg-terracotta: #e0678f;
+  --wg-plum: #4a2a4a;
+
+  /* glass surfaces */
+  --wg-panel: rgba(24, 16, 30, .68);
+  --wg-panel-border: 1px solid rgba(255, 255, 255, .08);
+  --wg-pill: rgba(40, 26, 40, .55);
+  --wg-pill-border: 1px solid rgba(255, 255, 255, .14);
+  --wg-fill-hover: rgba(255, 255, 255, .07);
+  --wg-fill-active: rgba(255, 255, 255, .12);
+  --wg-ease: 150ms ease;
+
+  /* type */
+  --wg-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --wg-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --wg-text: rgba(255, 255, 255, .85);
+  --wg-muted: rgba(255, 255, 255, .55);
+
+  /* remap the SPA's existing tokens so every component inherits the skin */
+  --bg: #140d18;
+  --bg2: rgba(14, 12, 16, .62);
+  --card: rgba(24, 16, 30, .68);
+  --card2: rgba(255, 255, 255, .045);
+  --border: rgba(255, 255, 255, .08);
+  --border2: rgba(255, 255, 255, .14);
+  --text: rgba(255, 255, 255, .88);
+  --muted: rgba(255, 255, 255, .55);
+  --muted2: rgba(255, 255, 255, .66);
+  --accent: #f4b6cb;
+  --accent2: #b23a63;
+  --purple: #e0678f;
+  --pink: #f6c9d8;
+  --glow-accent: rgba(232, 213, 183, .10);
+  --glow-purple: rgba(209, 88, 79, .10);
+}
+
+/* ── Atmospheric backdrop ───────────────────────────────────────────────
+   Two fixed layers behind everything: the illustration, then the scrim that
+   keeps type legible. They live on pseudo-elements so no markup is needed. */
+html { background: var(--wg-obsidian) !important; }
+body { background: transparent !important; font-family: var(--wg-sans); color: var(--wg-text); }
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  pointer-events: none;
+}
+/* the artwork: a touch of blur softens the linework so the panels read as the focus.
+   scale(1.05) hides the soft edge the blur would otherwise leave at the viewport border. */
+body::before {
+  z-index: -3;
+  background: #2a1f33 url("/css/waguri-bg.webp") center 42% / cover no-repeat;
+  filter: blur(3px);
+  transform: scale(1.05);
+}
+body::after {
+  z-index: -2;
+  /* a side shade where text sits, a soft vignette, and a settle toward the bottom;
+     the middle stays open so the two characters read clearly */
+  background:
+    linear-gradient(90deg, rgba(16, 10, 20, .58) 0%, rgba(16, 10, 20, .22) 42%, transparent 65%),
+    radial-gradient(ellipse 80% 70% at 55% 45%, rgba(16, 10, 20, 0) 0%, rgba(16, 10, 20, .24) 62%, rgba(16, 10, 20, .55) 100%),
+    linear-gradient(180deg, rgba(16, 10, 20, .24) 0%, rgba(16, 10, 20, .2) 40%, rgba(16, 10, 20, .5) 100%);
+}
+
+/* every full-screen layer becomes transparent so the backdrop shows through */
+#authScreen, #landingScreen, #mainWrap, .ld-hero { background: transparent !important; }
+#authScreen { height: 100dvh; }
+.auth-wrap { max-height: 100dvh; }
+#appScreen { height: 100dvh; grid-template-rows: 100dvh; }
+
+/* ── Type ─────────────────────────────────────────────────────────────── */
+input, select, textarea, button { font-family: var(--wg-sans); }
+code, kbd, pre, .poke-id, .report-ticket-id, .cookie-textarea,
+[style*="monospace"] { font-family: var(--wg-mono) !important; }
+
+h1, h2, .topbar-title, .ld-section-title, .ld-hero h1, .auth-logo h1,
+.profile-hero-info h2, .poke-info h2, .ld-cta h2, .bd-title {
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, .45);
+}
+/* the old blue-purple-pink gradient text becomes plain type; cream is the one accent */
+.auth-logo h1, .sidebar-brand-name, .ld-brand-name, .ld-hero h1 .g {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.auth-logo h1, .sidebar-brand-name, .ld-brand-name { color: #fff !important; }
+.ld-hero h1 .g { color: var(--wg-cream) !important; }
+.ld-hero-sub, .ld-section-sub, .ld-feat-desc, .ld-step-desc, .ld-cta p { color: rgba(255, 255, 255, .85); line-height: 1.5; }
+.card-title, .input-label, .ld-section-tag { color: var(--wg-muted); }
+.topbar-sub, .sidebar-uid, .sc-label, .page-info { font-size: .8rem; color: var(--wg-muted); }
+
+/* ── Glass: sidebar, topbar, panels ────────────────────────────────────── */
+#sidebar {
+  background: var(--wg-panel) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  backdrop-filter: blur(18px) saturate(120%);
+  border-right: var(--wg-panel-border);
+  box-shadow: none;
+}
+#topbar {
+  background: var(--wg-panel) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  backdrop-filter: blur(18px) saturate(120%);
+  border-bottom: var(--wg-panel-border);
+  box-shadow: none;
+}
+.sidebar-brand, .sidebar-avatar-row, .sidebar-footer { border-color: rgba(255, 255, 255, .08) !important; }
+.sidebar-brand { background: none !important; }
+
+/* Outer panels carry the blur; nested surfaces stay matte so layers don't stack */
+.card, .auth-card, .pending-trade-card, .nitro-card, .report-ticket, .appeal-card, .mod-section {
+  background: var(--wg-panel);
+  border: var(--wg-panel-border);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  backdrop-filter: blur(18px) saturate(120%);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, .28);
+}
+.card { border-radius: 16px; }
+.auth-card { border-radius: 20px; }
+.stat-card, .member-card, .poke-card, .waifu-card, .chess-bot-card, .battle-item, .challenge-row,
+.lb-row, .top8-row, .trade-poke-item, .pending-thread-item, .admin-stat-card, .info-row {
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 12px;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition: background var(--wg-ease), border-color var(--wg-ease), transform var(--wg-ease);
+}
+.member-card:hover, .poke-card:hover, .waifu-card:hover, .chess-bot-card:hover,
+.lb-row:hover, .top8-row:hover, .trade-poke-item:hover, .pending-thread-item:hover {
+  background: var(--wg-fill-hover);
+  border-color: rgba(255, 255, 255, .18);
+  box-shadow: none;
+}
+.trade-poke-item.selected, .waifu-card.selected, .flair-btn.selected, .theme-card.selected {
+  background: var(--wg-fill-active);
+  border-color: var(--wg-cream);
+}
+
+/* modals and popups float above everything, so they get the heavier glass */
+.poke-detail-inner, .support-modal, .incoming-popup, .waifu-popup, .toast {
+  background: rgba(24, 16, 30, .86) !important;
+  border: var(--wg-panel-border);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  backdrop-filter: blur(18px) saturate(120%);
+}
+.support-modal-overlay, .poke-detail-modal { background: rgba(16, 10, 20, .62) !important; }
+
+/* ── Navigation ──────────────────────────────────────────────────────── */
+.nav-item {
+  color: var(--wg-text);
+  border-radius: 10px;
+  transition: background var(--wg-ease), color var(--wg-ease);
+}
+.nav-item:hover { background: var(--wg-fill-hover); color: #fff; }
+.nav-item.active { background: var(--wg-fill-active); color: #fff; box-shadow: none; }
+/* Icons: one inline-SVG sprite, 1.5px stroke, colour from the surrounding text */
+.wg-i { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.2em; }
+.wg-i-lg { width: 2.2rem; height: 2.2rem; }
+.nav-icon { display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem; color: rgba(255, 255, 255, .8); }
+.nav-item.active .nav-icon { color: #fff; }
+.card-title .icon, .nitro-perk-icon, .ld-feat-icon, .ld-gi, .ld-strip-icon, .ce { display: inline-flex; align-items: center; color: var(--wg-cream); }
+.ld-strip-icon, .ld-gi { background: rgba(255, 255, 255, .06) !important; border: 1px solid rgba(255, 255, 255, .1); border-radius: 12px; justify-content: center; }
+.btn .wg-i, .sub-tab .wg-i { margin-right: .35em; }
+.sidebar-brand-icon, .ld-brand-icon { color: var(--wg-cream); display: inline-flex; align-items: center; font-size: 1.6rem; }
+.nav-badge { background: var(--wg-crimson); color: #fff; }
+.sidebar-avatar, .profile-avatar-big { background: var(--wg-plum); color: #fff; border: var(--wg-pill-border); }
+
+/* ── Pills, inputs, actions ──────────────────────────────────────────── */
+.btn, .ld-btn, .page-btn, .shiny-btn, .support-fab {
+  border-radius: 9999px;
+  transition: background var(--wg-ease), border-color var(--wg-ease), transform var(--wg-ease), box-shadow var(--wg-ease);
+}
+.btn-primary, .ld-btn-primary {
+  background: var(--wg-crimson);
+  color: #fff;
+  border: var(--wg-pill-border);
+  box-shadow: none;
+}
+.btn-primary:hover, .ld-btn-primary:hover { background: var(--wg-crimson-hi); transform: none; box-shadow: none; }
+.btn-ghost, .ld-btn-ghost {
+  background: var(--wg-pill);
+  color: var(--wg-text);
+  border: var(--wg-pill-border);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.btn-ghost:hover, .ld-btn-ghost:hover { background: rgba(255, 255, 255, .10); color: #fff; border-color: rgba(255, 255, 255, .22); }
+.btn-success, .btn-danger, .btn-warn { box-shadow: none; border: var(--wg-pill-border); }
+.btn-success:hover, .btn-danger:hover, .btn-warn:hover { transform: none; filter: brightness(1.1); }
+
+.sub-tab, .pdex-tab, .lb-tab, .trade-type-btn, .report-type-btn, .auth-tab {
+  background: var(--wg-pill);
+  border: var(--wg-pill-border);
+  color: var(--wg-text);
+  border-radius: 9999px;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: background var(--wg-ease), color var(--wg-ease), border-color var(--wg-ease);
+}
+.sub-tab:hover, .pdex-tab:hover, .lb-tab:hover, .trade-type-btn:hover, .report-type-btn:hover { background: var(--wg-fill-hover); color: #fff; }
+.sub-tab.active, .pdex-tab.active, .lb-tab.active, .trade-type-btn.active, .report-type-btn.active, .auth-tab.active {
+  background: var(--wg-fill-active); color: #fff; border-color: rgba(255, 255, 255, .22); box-shadow: none;
+}
+.auth-tabs { background: rgba(16, 10, 20, .35); border: var(--wg-panel-border); border-radius: 9999px; }
+
+.inp, .search-bar, .nitro-chat-input, .cookie-textarea, select, textarea, input[type="text"], input[type="password"], input[type="number"], input[type="search"] {
+  background: var(--wg-pill);
+  border: var(--wg-pill-border);
+  color: #fff;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: border-color var(--wg-ease), background var(--wg-ease), box-shadow var(--wg-ease);
+}
+.inp, .search-bar { border-radius: 9999px; padding-left: 1.1rem; padding-right: 1.1rem; }
+textarea.inp, textarea, .cookie-textarea, select.inp { border-radius: 14px; }
+.inp::placeholder, .search-bar::placeholder, textarea::placeholder { color: var(--wg-muted); }
+.inp:focus, .search-bar:focus, .cookie-textarea:focus, textarea:focus, select:focus {
+  background: rgba(40, 26, 40, .78);
+  border-color: rgba(232, 213, 183, .6);
+  box-shadow: 0 0 0 3px rgba(232, 213, 183, .14);
+  outline: none;
+}
+:where(button, a, [role="button"], summary):focus-visible { outline: 2px solid var(--wg-cream); outline-offset: 2px; }
+
+.msg-info { background: rgba(232, 213, 183, .08); color: var(--wg-cream); border-color: rgba(232, 213, 183, .22); }
+
+/* ── Tables, bars, small parts ───────────────────────────────────────── */
+.gtl-table th, .fees-table th, .admin-user-table th { color: var(--wg-muted); font-weight: 600; background: rgba(255, 255, 255, .03); }
+.gtl-table tr:hover td, .admin-user-table tr:hover td { background: var(--wg-fill-hover); }
+.gtl-table td, .fees-table td, .fees-table th, .admin-user-table td { border-color: rgba(255, 255, 255, .08); }
+.stat-fill { background: var(--wg-cream); }
+.stat-bar { background: rgba(255, 255, 255, .08); }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .16); }
+.spinner { border-color: rgba(255, 255, 255, .16); border-top-color: var(--wg-cream); }
+
+/* ── Landing ─────────────────────────────────────────────────────────── */
+.ld-nav {
+  background: var(--wg-panel);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  backdrop-filter: blur(18px) saturate(120%);
+  border-bottom: var(--wg-panel-border);
+}
+.ld-hero { padding-top: 6rem; padding-bottom: 6rem; }
+.ld-hero-glow { background: radial-gradient(ellipse, rgba(232, 213, 183, .16) 0%, transparent 65%); }
+.ld-badge { background: var(--wg-pill); border: var(--wg-pill-border); color: var(--wg-cream); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.ld-strip { background: rgba(16, 10, 20, .38); border-color: rgba(255, 255, 255, .08); }
+.ld-section.dark { background: rgba(16, 10, 20, .34); }
+.ld-feat-card, .ld-game-list li, .ld-game-visual { background: rgba(24, 16, 30, .62); border: var(--wg-panel-border); border-radius: 14px; }
+.ld-feat-card:hover, .ld-game-list li:hover { border-color: rgba(255, 255, 255, .2); transform: none; box-shadow: none; }
+.ld-step-n { background: var(--wg-crimson); box-shadow: none; border: var(--wg-pill-border); }
+.ld-chip { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .1); }
+.ld-cta { background: rgba(143, 29, 36, .16); border-top: var(--wg-panel-border); }
+.ld-footer { background: rgba(16, 10, 20, .6); border-top: var(--wg-panel-border); color: var(--wg-muted); }
+
+/* ── Auth ────────────────────────────────────────────────────────────── */
+.waguri-auth-glow { background: radial-gradient(ellipse, rgba(232, 213, 183, .16) 0%, transparent 70%); }
+/* the artwork already has its own characters, so the old silhouette goes */
+.waguri-silhouette { display: none; }
+.auth-logo-icon { color: var(--wg-cream); }
+.support-fab { background: var(--wg-crimson) !important; border: var(--wg-pill-border); box-shadow: 0 8px 24px rgba(0, 0, 0, .4) !important; }
+.sakura-petal { background: radial-gradient(ellipse at 40% 35%, #fff1f5, #f6c9d8, #e0678f); opacity: .6; }
+
+/* ── Mobile drawer ───────────────────────────────────────────────────── */
+@keyframes wgDrawerIn { from { transform: translateX(-16px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-width: 680px) {
+  #sidebar {
+    width: min(280px, 86vw);
+    height: 100dvh;
+    inset: 0 auto 0 0;
+    box-shadow: 24px 0 64px rgba(0, 0, 0, .55);
+  }
+  #sidebar.mobile-open { animation: wgDrawerIn var(--wg-ease); }
+  .topbar-menu-btn { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; color: #fff; border-radius: 10px; }
+  .topbar-menu-btn:hover { background: var(--wg-fill-hover); }
+  .nav-item { min-height: 44px; }
+  .btn, .ld-btn, .sub-tab, .pdex-tab, .lb-tab { min-height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .sakura-petal { display: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Eta dashboard pages (Bootstrap + Phoenix). Same tokens, same surfaces.
+   ═══════════════════════════════════════════════════════════════════════ */
+html[data-bs-theme="dark"], html.dark, html {
+  --phoenix-body-bg: transparent;
+  --phoenix-body-color: rgba(255, 255, 255, .85);
+  --phoenix-card-bg: rgba(24, 16, 30, .68);
+  --phoenix-modal-bg: rgba(24, 16, 30, .9);
+  --phoenix-input-bg: rgba(40, 26, 40, .55);
+  --phoenix-border-color: rgba(255, 255, 255, .08);
+  --phoenix-navbar-top-bg-color: rgba(24, 16, 30, .68);
+  --phoenix-link-color: #f4b6cb;
+  --phoenix-primary: #b23a63;
+  --phoenix-primary-rgb: 143, 29, 36;
+  --bs-body-bg: transparent;
+  --bs-body-color: rgba(255, 255, 255, .85);
+  --bs-border-color: rgba(255, 255, 255, .08);
+  --bs-link-color: #f4b6cb;
+}
+body:not(#nothing) { font-family: var(--wg-sans); }
+.navbar-top {
+  background: var(--wg-panel) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  backdrop-filter: blur(18px) saturate(120%);
+  border-bottom: var(--wg-panel-border) !important;
+  box-shadow: none !important;
+}
+.navbar-top .nav-link { color: var(--wg-text); border-radius: 10px; transition: background var(--wg-ease), color var(--wg-ease); }
+.navbar-top .nav-link:hover { background: var(--wg-fill-hover); color: #fff; }
+.navbar-top .nav-link.active { background: var(--wg-fill-active); color: #fff; }
+.bg-100 { background: rgba(16, 10, 20, .34) !important; }
+.form-control, .form-select {
+  background-color: var(--wg-pill) !important;
+  border: var(--wg-pill-border) !important;
+  color: #fff !important;
+  border-radius: 9999px;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+textarea.form-control { border-radius: 14px; }
+.form-control:focus, .form-select:focus { border-color: rgba(232, 213, 183, .6) !important; box-shadow: 0 0 0 3px rgba(232, 213, 183, .14) !important; }
+.dropdown-menu, .modal-content { background: rgba(24, 16, 30, .9); border: var(--wg-panel-border); -webkit-backdrop-filter: blur(18px) saturate(120%); backdrop-filter: blur(18px) saturate(120%); }
+.table { --bs-table-bg: transparent; --bs-table-color: rgba(255, 255, 255, .85); --bs-table-border-color: rgba(255, 255, 255, .08); }
+.text-muted, footer .text-muted { color: var(--wg-muted) !important; }
+footer.border-top { border-color: rgba(255, 255, 255, .08) !important; }
+.btn.btn-primary, .btn-phoenix-primary { background: var(--wg-crimson); border: var(--wg-pill-border); color: #fff; border-radius: 9999px; }
+.btn.btn-primary:hover { background: var(--wg-crimson-hi); }
+
+/* ── Inline-style leftovers in the panel markup ─────────────────────────
+   A few buttons and captions carry their colour inline (shimmer gradients,
+   faint pink text). These attribute rules bring them onto the palette and
+   keep small text above 4.5:1 without touching the markup. */
+.btn[style*="gradient"], .ld-btn[style*="gradient"] {
+  background: var(--wg-crimson) !important;
+  animation: none !important;
+  color: #fff !important;
+}
+button[style*="rgba(224,103,143"], div[style*="rgba(224,103,143"], span[style*="rgba(224,103,143"] {
+  color: rgba(255, 255, 255, .62) !important;
+}
+[style*="rgba(246,201,216"] { border-color: rgba(255, 255, 255, .14) !important; }
+
+/* ── Landing: hero, collapsible features, slim CTA ───────────────────────
+   Left-aligned and compact on purpose. The artwork puts its two characters near the
+   middle, so the text stays to one side and lets them show. */
+.ld-hero { display: block; min-height: 0; text-align: left; padding: clamp(4.5rem, 14vh, 8rem) 1.5rem 3.5rem; }
+.ld-hero-glow { display: none; }
+
+.ld-hero-inner { max-width: 1100px; margin: 0 auto; }
+.ld-hero-inner > * { max-width: 36rem; }
+.ld-badge { margin: 0 0 1.25rem; }
+.ld-hero h1 {
+  font-size: clamp(2.5rem, 6.5vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -.035em;
+  text-shadow: none;
+  margin: 0 0 1rem;
+}
+.ld-hero-sub { font-size: 1.02rem; line-height: 1.55; margin: 0 0 1.5rem; }
+.ld-hero-btns { justify-content: flex-start; margin-bottom: 1.25rem; }
+.ld-hero-meta { font-size: .8rem; color: rgba(255, 255, 255, .75); margin: 0; }
+
+.ld-wrap { max-width: 1100px; margin: 0 auto; }
+#features.ld-section { padding-top: 2.5rem; padding-bottom: 3rem; }
+#features .ld-section-title { font-size: 1.6rem; margin: 0 0 .4rem; }
+#features .ld-section-sub { margin: 0 0 1.5rem; max-width: 36rem; }
+
+.ld-acc {
+  max-width: 44rem;
+  background: var(--wg-panel);
+  border: var(--wg-panel-border);
+  border-radius: 16px;
+  overflow: hidden;
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  backdrop-filter: blur(18px) saturate(120%);
+}
+.ld-acc-item + .ld-acc-item { border-top: 1px solid rgba(255, 255, 255, .08); }
+.ld-acc-item summary {
+  display: flex; align-items: center; gap: .8rem;
+  min-height: 52px; padding: .35rem 1.1rem;
+  cursor: pointer; list-style: none;
+  color: #fff; font-weight: 600; font-size: .95rem;
+  transition: background var(--wg-ease);
+}
+.ld-acc-item summary::-webkit-details-marker { display: none; }
+.ld-acc-item summary:hover { background: var(--wg-fill-hover); }
+.ld-acc-item[open] summary { background: var(--wg-fill-active); }
+.ld-acc-icon { display: inline-flex; color: var(--wg-cream); font-size: 1.15rem; }
+.ld-acc-title { flex: 1; }
+.ld-acc-chev { color: var(--wg-muted); transition: transform var(--wg-ease); }
+.ld-acc-item[open] .ld-acc-chev { transform: rotate(180deg); }
+.ld-acc-item p { margin: 0; padding: .2rem 1.1rem 1.1rem 3.1rem; font-size: .9rem; line-height: 1.55; color: var(--wg-text); }
+@media (max-width: 680px) { .ld-acc-item p { padding-left: 1.1rem; } }
+
+.ld-cta { padding: 1.75rem 1.5rem; text-align: left; background: rgba(16, 10, 20, .45); border-top: var(--wg-panel-border); }
+.ld-cta-row { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.ld-cta-row p { margin: 0; font-size: .95rem; color: var(--wg-text); max-width: none; }
+
+/* ── Profile flairs ──────────────────────────────────────────────────────
+   Each flair is a small medallion: a tinted ring and a 1.5px stroke glyph.
+   The tint comes from --fl, set per flair in FLAIR_DEFS. */
+.wg-flair {
+  --fl: var(--wg-cream);
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  color: var(--fl);
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .14), rgba(255, 255, 255, .03) 70%);
+  background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--fl) 30%, transparent), color-mix(in srgb, var(--fl) 7%, transparent) 72%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fl) 50%, transparent);
+  vertical-align: middle;
+}
+.wg-flair .wg-i { width: 1rem; height: 1rem; vertical-align: 0; }
+.wg-flair-sm { width: 1.35rem; height: 1.35rem; }
+.wg-flair-sm .wg-i { width: .8rem; height: .8rem; }
+.flair-btn:hover { background: var(--wg-fill-hover); border-color: rgba(255, 255, 255, .2); }
+.flair-btn.selected { background: var(--wg-fill-active); border-color: var(--wg-cream); }
+.flair-btn.flair-none { padding: .3rem .8rem; font-size: .8rem; border-radius: 9999px; color: var(--wg-text); }
+.flair-btn.verified-flair-btn { border-radius: 9999px; padding: .25rem .7rem; font-size: .8rem; color: var(--wg-text); }
+
+
+/* ── Falling blossom: one canvas between the scrim and the UI ─────────── */
+#wgPetals { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100dvh; z-index: -1; pointer-events: none; }
+.sakura-petal { display: none !important; }   /* the old DOM petals are replaced by the canvas */
+html.wg-boot #landingScreen { visibility: hidden; }
+
+/* ── Sidebar: always-visible menu button, outside-click close on phones, collapse on desktop ── */
+.topbar-menu-btn {
+  display: inline-flex !important; align-items: center; justify-content: center;
+  min-width: 40px; min-height: 40px; margin-right: .35rem;
+  color: #fff; border-radius: 10px; cursor: pointer;
+  transition: background var(--wg-ease);
+}
+.topbar-menu-btn:hover { background: var(--wg-fill-hover); }
+.topbar-menu-btn .wg-i { width: 1.35rem; height: 1.35rem; }
+#sbScrim { display: none; }
+@keyframes wgFade { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 680px) {
+  #sbScrim.show {
+    display: block; position: fixed; inset: 0; z-index: 49;
+    background: rgba(16, 10, 20, .55);
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+    animation: wgFade 150ms ease;
+  }
+  #sidebar { z-index: 50; }
+}
+@media (min-width: 681px) {
+  #appScreen { transition: grid-template-columns 200ms ease; }
+  #appScreen.sb-collapsed { grid-template-columns: 0 1fr; }
+  #appScreen.sb-collapsed #sidebar { border-right: 0; visibility: hidden; min-width: 0; overflow: hidden; }
+}
+
+/* ── Remember-me checkbox and the signed-in devices list ──────────────── */
+.remember-row { display: flex; align-items: center; gap: .55rem; min-height: 32px; margin: .2rem 0 .9rem; font-size: .82rem; color: var(--wg-text); cursor: pointer; }
+.remember-row input { width: 18px; height: 18px; accent-color: var(--wg-crimson); cursor: pointer; }
+.device-row {
+  display: flex; align-items: center; justify-content: space-between; gap: .8rem;
+  padding: .6rem .8rem; margin-bottom: .45rem;
+  background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08); border-radius: 12px;
+}
+.device-name { font-size: .88rem; font-weight: 600; color: #fff; }
+.device-meta { font-size: .75rem; color: var(--wg-muted); margin-top: .1rem; }
+.device-tag { margin-left: .4rem; padding: .08rem .5rem; border-radius: 9999px; font-size: .68rem; font-weight: 600; color: var(--wg-cream); border: 1px solid rgba(244, 182, 203, .4); }
